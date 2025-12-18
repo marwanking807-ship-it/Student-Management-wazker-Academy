@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لوحة إدارة الطلاب</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin-students.css">
+</head>
+<body class="site-bg">
+
+<!-- مودال التحقق من الإدارة -->
+<div id="adminAuthModal" class="admin-auth-modal">
+    <div class="admin-auth-box">
+        <h3>تأكيد الإدارة</h3>
+        <p>تأكد أنك من الإدارة للمتابعة</p>
+        <input id="adminPassInput" type="password" placeholder="كلمة المرور">
+        <button onclick="verifyAdmin()">دخول</button>
+        <span id="authError" class="auth-error"></span>
+    </div>
+</div>
+
+<!-- محتوى الصفحة (مخفي حتى التحقق) -->
+<div id="adminPageContent" style="display:none;">
+
+    <h2 class="admin-title">لوحة إدارة الطلاب</h2>
+
+    <div class="students-form">
+        <input id="studentName" type="text" placeholder="اسم الطالب">
+        <input id="studentLevel" type="text" placeholder="مستوى الطالب">
+
+        <select id="studentParts">
+            <option value="">عدد الأجزاء المحفوظة</option>
+            <script>
+                for (let i = 1; i <= 30; i++) {
+                    document.write(`<option value="${i}">${i}</option>`);
+                }
+            </script>
+        </select>
+
+        <input id="studentSessions" type="number" placeholder="عدد الحصص المتبقية">
+
+        <button onclick="addStudent()">إضافة الطالب</button>
+    </div>
+
+    <div id="studentsBox" class="students-box"></div>
+</div>
+
+<script src="admin-students.js"></script>
+</body>
+</html>
